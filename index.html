@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0a0d11">
+  <title>Shatterline Bastion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <canvas id="arena" aria-label="Shatterline Bastion combat arena"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Shatterline Bastion home"><span class="brand-mark">✦</span><span>SHATTERLINE <b>BASTION</b></span></a>
+      <div class="top-right"><span class="meta-chip"><i class="sigil">◆</i><b id="metaScrap">0</b><small>SHARDS</small></span><button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button><button class="icon-btn" id="pauseBtn" aria-label="Pause game">Ⅱ</button></div>
+    </header>
+
+    <section id="hangar" class="screen hangar-screen">
+      <div class="hangar-copy">
+        <div class="eyebrow"><span></span> FRONTIER SECTOR 09 · LAST SIGNAL 04:17</div>
+        <h1>THE LINE<br>WILL <em>HOLD.</em></h1>
+        <p class="lead">A bastion is only as strong as the hands that guide it. Drop into the fracture, gather what survives, and make the darkness pay.</p>
+        <div class="run-stats"><div><strong id="bestSector">—</strong><small>BEST SECTOR</small></div><div><strong id="runsCount">00</strong><small>RUNS LOGGED</small></div><div><strong>03</strong><small>CORE FRAMES</small></div></div>
+        <div class="section-label">CHOOSE YOUR FRAME <span>01 — 03</span></div>
+        <div class="loadout-list" id="loadouts"></div>
+        <div class="hangar-actions"><button class="primary-btn" id="startRun"><span>DEPLOY TO THE RIFT</span><b>↗</b></button><button class="text-btn" id="howBtn">FIELD MANUAL <span>+</span></button></div>
+      </div>
+      <div class="hangar-art">
+        <div class="art-kicker">WALLKEEPER CLASS / MK. IV</div>
+        <div class="hero-sigil"><span class="sigil-orbit orbit-a"></span><span class="sigil-orbit orbit-b"></span><span class="sigil-core">✦</span><span class="crosshair cx-one"></span><span class="crosshair cx-two"></span></div>
+        <div class="art-caption"><span>01 / 03</span><b>THE WARDEN</b><small>Balanced · kinetic rounds · phase dash</small></div>
+        <div class="art-note">“WE ARE THE LAST<br>THING BETWEEN.”</div>
+      </div>
+    </section>
+
+    <section class="game-hud hidden" id="gameHud">
+      <div class="mission-row"><div class="sector-pill"><span class="live-dot"></span><small>SECTOR</small><b id="sectorNum">01</b></div><div class="objective"><small id="objectiveTitle">RIFT INCURSION</small><div class="timer-track"><i id="timerBar"></i></div><span id="timerText">01:00</span></div><button class="hud-pause" id="hudPause">Ⅱ</button></div>
+      <div class="boss-bar hidden" id="bossBar"><div class="boss-name"><span>☠</span><b id="bossName">THE HOLLOW WARDEN</b><small>FRACTURE ELITE</small></div><div class="boss-track"><i id="bossHealth"></i></div></div>
+      <div class="combat-stats"><div class="stat-box"><div class="stat-head"><span>HULL</span><b id="hullText">100 / 100</b></div><div class="stat-track hull-track"><i id="hullBar"></i></div></div><div class="stat-box"><div class="stat-head"><span>AEGIS</span><b id="shieldText">40 / 40</b></div><div class="stat-track shield-track"><i id="shieldBar"></i></div></div></div>
+      <div class="xp-row"><span class="xp-gem">✧</span><span>LV <b id="levelText">01</b></span><div class="xp-track"><i id="xpBar"></i></div><small id="xpText">0 / 30</small><span class="scrap-count"><i>◆</i><b id="scrapText">0</b></span></div>
+      <div class="combat-hint" id="combatHint"><span>✦</span> DRAG TO MOVE <i>·</i> TAP PULSE TO DASH</div>
+      <div class="ability-wrap"><div class="ability-label"><span id="abilityState">READY</span><small>Q / DASH</small></div><button class="dash-btn" id="dashBtn"><span>⌁</span><i id="dashCooldown"></i></button></div>
+      <div class="wave-toast" id="waveToast"></div>
+      <div class="mobile-pad" id="mobilePad"></div>
+    </section>
+
+    <section id="draft" class="modal-screen hidden">
+      <div class="modal-card draft-card"><div class="eyebrow"><span></span> SIGNAL RESONANCE · LEVEL UP</div><h2>Choose your <em>edge.</em></h2><p class="modal-sub">The fracture answers strength with strength. Choose one artifact to carry forward.</p><div class="upgrade-cards" id="upgradeCards"></div><div class="draft-foot"><span>▧ &nbsp; SYNERGIES STACK ACROSS YOUR RUN</span><span>SPACE TO SELECT AT RANDOM</span></div></div>
+    </section>
+
+    <section id="shop" class="modal-screen hidden">
+      <div class="modal-card shop-card"><div class="eyebrow"><span></span> BETWEEN SECTORS · SCAVENGER'S REST</div><h2>Spend before <em>the breach.</em></h2><p class="modal-sub">The next wave is already gathering. Repair, reinforce, or make the walls bite back.</p><div class="shop-grid">
+        <button class="shop-item" data-buy="repair"><span class="shop-icon">✚</span><span class="shop-info"><b>PATCH THE HULL</b><small>Restore 35 hull integrity</small></span><span class="shop-price">◆ 18</span></button>
+        <button class="shop-item" data-buy="shield"><span class="shop-icon">◈</span><span class="shop-info"><b>AEGIS OVERCHARGE</b><small>Restore 30 shield charge</small></span><span class="shop-price">◆ 14</span></button>
+        <button class="shop-item" data-buy="turret"><span class="shop-icon">⌖</span><span class="shop-info"><b>PLACE A SENTINEL</b><small>Deploy an auto-firing turret</small></span><span class="shop-price">◆ 30</span></button>
+      </div><div class="shop-footer"><div><span>YOUR SCRAP</span><b>◆ <i id="shopScrap">0</i></b></div><button class="primary-btn" id="nextSector"><span>ENTER NEXT SECTOR</span><b>↗</b></button></div></div>
+    </section>
+
+    <section id="pause" class="modal-screen hidden">
+      <div class="modal-card pause-card"><div class="eyebrow"><span></span> FIELD LINK SUSPENDED</div><h2>Hold the <em>line.</em></h2><p class="modal-sub">Take a breath, Bastion. The fracture can wait.</p><div class="pause-stats"><span>SECTOR <b id="pauseSector">01</b></span><span>ELIMINATIONS <b id="pauseKills">00</b></span><span>RUN TIME <b id="pauseTime">00:00</b></span></div><button class="primary-btn" id="resumeBtn"><span>RESUME DEFENSE</span><b>↗</b></button><button class="text-btn center" id="retreatBtn">ABANDON RUN</button></div>
+    </section>
+
+    <section id="summary" class="modal-screen hidden">
+      <div class="modal-card summary-card"><div class="eyebrow"><span></span> <b id="summaryKicker">RIFT SEALED</b></div><div class="summary-emblem" id="summaryEmblem">✦</div><h2 id="summaryTitle">A line <em>unbroken.</em></h2><p class="modal-sub" id="summaryCopy">The Bastion stands. For now.</p><div class="summary-stats"><div><b id="sumSector">01</b><small>SECTORS</small></div><div><b id="sumKills">000</b><small>ELIMINATIONS</small></div><div><b id="sumTime">00:00</b><small>TIME HELD</small></div><div><b id="sumScrap">0</b><small>SCRAP BANKED</small></div></div><div class="meta-reward"><span>✧</span><span><b id="metaEarned">+0</b><small>PERMANENT SHARDS EARNED</small></span></div><button class="primary-btn" id="returnHangar"><span>RETURN TO HANGAR</span><b>↗</b></button></div>
+    </section>
+
+    <section id="manual" class="modal-screen hidden">
+      <div class="modal-card manual-card"><button class="close-modal" id="closeManual">×</button><div class="eyebrow"><span></span> BASTION FIELD MANUAL</div><h2>Keep your <em>bearings.</em></h2><div class="manual-grid"><div><b>01 / MOVE</b><p>Drag anywhere on the arena to steer your core. On desktop, use WASD or the arrow keys.</p></div><div><b>02 / HOLD FIRE</b><p>Your primary weapon targets the nearest threat automatically. Collect fallen crystals to grow.</p></div><div><b>03 / PULSE</b><p>Tap the dash sigil to burst forward, repel nearby foes, and ignore damage for a brief moment.</p></div><div><b>04 / ADAPT</b><p>Every level offers a choice. Synergize your upgrades, then use scrap at the scavenger's rest.</p></div></div><button class="primary-btn" id="manualDeploy"><span>UNDERSTOOD · DEPLOY</span><b>↗</b></button></div>
+    </section>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <footer class="bottom-mark"><span>FRONTIER DEFENSE NETWORK</span><span>NO SIGNAL IS STILL A SIGNAL <i>✦</i></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
